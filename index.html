@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fakih Akhdan Zuhdi Sibarani — Portfolio</title>
+<meta name="description" content="Portofolio profesional Fakih Akhdan Zuhdi Sibarani — Pendidik Bahasa Inggris, Ketua UKM Pesilat Unindra, Instruktur Pencak Silat, dan atlet prestasi nasional.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071028'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%233b82f6' stroke-width='3' stroke-dasharray='7 6'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='26' font-weight='800' fill='%237db4ff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+/* ================= Dasar ================= */
+:root{
+  --bg0:#04091a; --bg1:#071028;
+  --panel:rgba(14,22,45,.62); --panel2:rgba(20,30,60,.72);
+  --line:rgba(130,160,255,.16); --line2:rgba(150,180,255,.30);
+  --txt:#e9eefc; --muted:#9aa8cf; --faint:#6d7aa6;
+  --blue:#3b82f6; --blue2:#7db4ff; --blue3:#2563eb;
+  --ok:#7dd3a8;
+  --fd:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  background:
+    radial-gradient(1100px 560px at 78% -8%, rgba(59,130,246,.15), transparent 60%),
+    radial-gradient(900px 520px at 8% 82%, rgba(37,99,235,.11), transparent 55%),
+    linear-gradient(180deg,#04091a 0%,#071028 45%,#04091a 100%);
+  color:var(--txt); font-family:var(--fd); line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow:hidden;
+}
+::selection{background:rgba(59,130,246,.35);color:#fff}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ================= Preloader ================= */
+#loader{position:fixed;inset:0;z-index:100;background:#04091a;display:grid;place-items:center;transition:opacity .55s var(--ease),visibility .55s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{text-align:center}
+.loader-num{font:800 clamp(3rem,9vw,4.8rem)/1 var(--fd);color:#fff}
+.loader-num small{color:var(--blue2)}
+.loader-bar{width:230px;height:2px;background:rgba(130,160,255,.15);border-radius:2px;margin:20px auto 14px;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#7db4ff);transition:width .18s linear}
+.loader-label{font-size:12px;color:var(--faint);letter-spacing:.12em}
+
+/* ================= Header ================= */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 14px var(--fd);color:var(--txt)}
+.brand-mark{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--blue);background:rgba(59,130,246,.12);
+  display:grid;place-items:center;color:var(--blue2);font-weight:800;font-size:14px}
+.brand small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:.05em}
+.top-right{display:flex;align-items:center;gap:10px}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:2px;z-index:51;background:rgba(130,160,255,.08)}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#7db4ff);transition:width .4s var(--ease)}
+#audioBtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(12,19,40,.72);
+  backdrop-filter:blur(10px);color:var(--muted);display:grid;place-items:center;transition:all .25s var(--ease)}
+#audioBtn:hover{color:var(--blue2);border-color:var(--blue2)}
+#audioBtn.playing{color:var(--blue2);border-color:var(--blue2);background:rgba(59,130,246,.12)}
+#audioBtn svg{width:17px;height:17px}
+#audioHint{position:fixed;right:16px;bottom:84px;z-index:60;font-size:11px;color:var(--faint);background:rgba(12,19,40,.85);
+  border:1px solid var(--line);padding:8px 12px;border-radius:10px;display:none;max-width:230px;line-height:1.5}
+#audioHint.show{display:block}
+#cvToast{position:fixed;left:50%;bottom:96px;z-index:70;max-width:min(92vw,430px);transform:translateX(-50%) translateY(12px);
+  background:rgba(12,19,40,.96);border:1px solid var(--line2);border-radius:13px;padding:13px 16px;
+  font-size:12.5px;line-height:1.6;color:var(--muted);opacity:0;pointer-events:none;
+  transition:all .3s var(--ease);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+#cvToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#cvToast b{display:block;color:var(--blue2);font-size:13px;margin-bottom:4px}
+
+/* ================= Halaman (paged) ================= */
+main{position:relative;z-index:2}
+.page{display:none;height:100dvh;overflow-y:auto;padding:88px 16px 126px;scrollbar-width:thin}
+.page.active{display:block;animation:pageIn .5s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.page-inner{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;width:100%}
+.page-inner.cover-inner{justify-content:center;padding-block:10px}
+
+/* Judul halaman */
+.phead{margin-bottom:24px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue2);margin-bottom:10px}
+.eyebrow::before{content:"";width:24px;height:1.5px;background:var(--blue)}
+.ptitle{font:800 clamp(1.8rem,4.2vw,2.7rem) var(--fd);color:#fff;letter-spacing:-.01em}
+.psub{color:var(--muted);font-size:14px;margin-top:10px;max-width:64ch}
+
+/* Kartu umum */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:22px;transition:border-color .25s, transform .25s var(--ease)}
+.card:hover{border-color:var(--line2)}
+.g2{display:grid;grid-template-columns:1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr;gap:16px}
+.g2>*,.g3>*{min-width:0}
+.col-stack{display:grid;gap:16px;min-width:0;align-content:start}
+.about-text{color:var(--muted);font-size:13.8px;line-height:1.8;margin-top:12px}
+
+/* ================= Cover ================= */
+.cover-grid{display:grid;grid-template-columns:1fr;gap:38px;align-items:center}
+h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
+.g1{display:block;background:linear-gradient(92deg,#9ccbff 0%,#3b82f6 52%,#60a5fa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g2t{display:block;color:#fff;margin-top:8px}
+.cover-role{margin-top:16px;color:var(--blue2);font-weight:600;font-size:clamp(1rem,2vw,1.22rem)}
+.cover-bio{margin-top:15px;color:var(--muted);font-size:14.5px;max-width:54ch}
+.cover-contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip-contact{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+  padding:9px 14px;border-radius:999px;font-size:12.5px;color:var(--txt);transition:all .25s var(--ease)}
+.chip-contact:hover{border-color:var(--blue2);color:var(--blue2);transform:translateY(-2px)}
+.chip-contact svg{width:14px;height:14px;stroke:var(--blue2);fill:none;stroke-width:1.8}
+.cta-row{display:flex;flex-wrap:wrap;gap:13px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 23px;border-radius:12px;font:600 14.5px var(--fd);
+  border:1px solid transparent;transition:all .25s var(--ease)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 28px rgba(59,130,246,.35)}
+.btn-primary:hover{background:#2f6fe0;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--txt);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--blue2);color:var(--blue2);transform:translateY(-2px)}
+.btn-cv{background:rgba(59,130,246,.12);color:var(--blue2);border:1px solid rgba(59,130,246,.35)}
+.btn-cv:hover{background:rgba(59,130,246,.22);border-color:var(--blue2);transform:translateY(-2px)}
+.btn svg{width:15px;height:15px}
+.closing-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.findme{margin-top:24px;display:flex;align-items:center;gap:12px}
+.findme .lbl{font-size:11px;letter-spacing:.24em;color:var(--faint);font-weight:700}
+.ficon{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:all .25s var(--ease)}
+.ficon:hover{color:var(--blue2);border-color:var(--blue2);transform:translateY(-2px)}
+.ficon svg{width:16px;height:16px}
+
+/* Kartu ID melayang + gerak */
+.id-scene{display:grid;place-items:center;perspective:950px;padding:20px 0;touch-action:manipulation;order:-1}
+.id-card{position:relative;width:250px;border-radius:20px;background:linear-gradient(165deg,#172450 0%,#0e1838 55%,#0a122b 100%);
+  border:1px solid var(--line2);padding:15px 15px 13px;box-shadow:0 32px 64px rgba(2,8,30,.62), inset 0 1px 0 rgba(150,180,255,.14);
+  transform-style:preserve-3d;animation:idfloat 5.6s ease-in-out infinite}
+@keyframes idfloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -13px;rotate:1.6deg}}
+.lanyard{position:absolute;left:50%;top:-96px;width:10px;height:104px;transform:translateX(-50%);
+  background:linear-gradient(180deg,transparent 0%,#2c3c76 34%,#1a2753 100%);border-radius:6px}
+.lanyard::after{content:"";position:absolute;left:50%;top:-5px;width:18px;height:18px;transform:translateX(-50%);
+  border:3px solid var(--blue);border-radius:50%;background:var(--bg1)}
+.id-top{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.2em;color:var(--blue2);font-weight:700;margin-bottom:12px}
+.id-chip{background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.35);color:var(--blue2);border-radius:999px;padding:3px 10px;letter-spacing:.08em}
+.id-photo{position:relative;height:200px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 28%,#1f2d60,#0c1430)}
+.id-photo img{width:100%;height:100%;object-fit:cover}
+.id-photo img.fail{display:none}
+.id-photo-fallback{position:absolute;inset:0;display:none;place-items:center;flex-direction:column;gap:10px;color:var(--blue2);text-align:center;padding:14px}
+.id-photo img.fail ~ .id-photo-fallback{display:grid}
+.id-photo-fallback b{font:800 42px var(--fd)}
+.id-photo-fallback span{font-size:11px;color:var(--muted)}
+.id-role{margin-top:13px;text-align:center;font-size:11px;letter-spacing:.18em;color:var(--blue2);font-weight:700}
+.id-name{margin-top:7px;text-align:center;font:800 18px/1.28 var(--fd);color:#fff}
+.id-org{margin-top:7px;text-align:center;font-size:11.5px;color:var(--muted)}
+.id-foot{margin-top:13px;border-top:1px solid var(--line);padding-top:10px;text-align:center;font-size:10px;letter-spacing:.24em;color:var(--faint);font-weight:700}
+
+/* ================= Pager ================= */
+.pager{position:fixed;bottom:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px}
+.pill-pager{display:flex;align-items:center;gap:10px;background:rgba(12,19,40,.78);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:999px;padding:7px 9px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.pbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--muted);
+  padding:9px 16px;border-radius:999px;font:600 13px var(--fd);transition:all .25s var(--ease)}
+.pbtn:hover:not(:disabled){color:var(--blue2);border-color:var(--blue2)}
+.pbtn:disabled{opacity:.35;cursor:default}
+.pbtn svg{width:14px;height:14px}
+.pbtn .lbl{display:none}
+.counter{font:600 13px var(--fd);color:var(--txt);min-width:58px;text-align:center;letter-spacing:.06em}
+.counter b{color:var(--blue2)}
+
+/* ================= Kartu konten ================= */
+.role-card h3{font:700 16.5px var(--fd);color:#fff}
+.role-org{color:var(--blue2);font-weight:600;font-size:13px;margin-top:5px}
+.role-period{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:var(--blue2);background:rgba(59,130,246,.12);
+  border:1px solid rgba(59,130,246,.28);padding:5px 12px;border-radius:999px}
+.blist{list-style:none;margin-top:13px}
+.blist li{position:relative;padding-left:19px;color:var(--muted);font-size:13.3px;margin-bottom:8px;line-height:1.6}
+.blist li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--blue);opacity:.85}
+.metric-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.metric{font-size:12px;font-weight:600;color:var(--blue2);background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.22);padding:6px 11px;border-radius:9px}
+
+/* Stat cards */
+.stat-grid{display:grid;grid-template-columns:1fr;gap:15px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat b{display:block;font:800 1.5rem var(--fd);color:var(--blue2);letter-spacing:-.01em}
+.stat span{font-size:12.5px;color:var(--muted);margin-top:6px;display:block;line-height:1.5}
+.stat-grid.cols4{grid-template-columns:1fr}
+
+/* Timeline kegiatan & prestasi */
+.tl{display:grid;gap:14px}
+.tl-item{display:grid;grid-template-columns:1fr;gap:6px;align-items:start}
+.tl-date{text-align:left;font-size:12px;font-weight:600;color:var(--blue2);padding-top:0;line-height:1.4}
+.tl-rail{display:none}
+.tl-rail::before{content:"";position:absolute;top:8px;bottom:-6px;width:2px;background:linear-gradient(var(--blue),rgba(59,130,246,.08))}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--bg1);border:2.5px solid var(--blue);margin-top:22px;z-index:1}
+.tl-body .card{padding:18px 20px}
+.rank-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:linear-gradient(135deg,#3b82f6,#2563eb);
+  border-radius:999px;padding:4px 12px;margin-bottom:10px}
+
+/* Chips keahlian */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:12.6px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:7px 13px;border-radius:999px}
+.skill-group{margin-bottom:18px}
+.skill-group:last-child{margin-bottom:0}
+.skill-group h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:11px;font-weight:700}
+
+/* Sertifikat: foto di atas, keterangan di bawah, dikelompokkan per kategori */
+.cert-group{margin-top:22px}
+.cert-group-title{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin-bottom:13px}
+.cert-group-title::before{content:"";width:22px;height:1.5px;background:var(--blue)}
+.cert-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.cert-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .25s,transform .25s var(--ease)}
+.cert-card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.cert-photo{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 30%,#1b2858,#0c1430);border-bottom:1px solid var(--line)}
+.cert-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cert-photo img.fail{display:none}
+.cert-photo img:not(.fail) ~ .cert-ph-empty{display:none}
+.cert-ph-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;color:var(--faint)}
+.cert-ph-empty svg{width:30px;height:30px;stroke:var(--blue2);fill:none;stroke-width:1.5;opacity:.85}
+.cert-ph-empty b{font-size:12.5px;color:var(--txt);font-weight:600}
+.cert-ph-empty span{font-size:10.5px;color:var(--faint);line-height:1.5}
+.cert-photo input[type=file]{display:none}
+.cert-cap{padding:13px 15px 15px}
+.cert-cap b{display:block;font-size:13.5px;color:#fff;line-height:1.45}
+.cert-cap span{display:block;margin-top:5px;font-size:12px;color:var(--muted);line-height:1.55}
+.cert-group:first-of-type{margin-top:0}
+
+/* Proyek akademik (halaman Education) */
+.proj-grid{display:grid;grid-template-columns:1fr;gap:15px;margin-top:16px}
+.proj-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px 20px;transition:border-color .25s,transform .25s var(--ease)}
+.proj-card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.proj-top{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.proj-ic{width:40px;height:40px;border-radius:12px;background:rgba(59,130,246,.14);display:grid;place-items:center;flex:0 0 auto}
+.proj-ic svg{width:19px;height:19px;stroke:var(--blue2);fill:none;stroke-width:1.8}
+.proj-tag{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2)}
+.proj-card h3{font:700 15px var(--fd);color:#fff;line-height:1.45}
+.proj-card p{color:var(--muted);font-size:12.8px;margin-top:8px;line-height:1.65}
+.proj-link{display:inline-flex;align-items:center;gap:7px;margin-top:13px;font-size:12.5px;font-weight:600;color:var(--blue2);border:1px solid rgba(59,130,246,.35);background:rgba(59,130,246,.1);padding:8px 13px;border-radius:10px;transition:all .25s var(--ease)}
+.proj-link:hover{background:rgba(59,130,246,.2);border-color:var(--blue2)}
+.proj-link svg{width:13px;height:13px}
+
+/* Karya akademik menyatu di dalam kartu universitas (halaman Education) */
+.edu-main .proj-grid{margin-top:4px}
+.proj-subhead{display:flex;align-items:center;gap:10px;margin:20px 0 13px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.proj-subhead::before{content:"";width:22px;height:1.5px;background:var(--blue)}
+.edu-main .proj-card{padding:15px 16px}
+.edu-main .proj-card h3{font-size:14px;line-height:1.5}
+.edu-main .proj-card p{font-size:12.3px;margin-top:7px;line-height:1.6}
+.edu-main .proj-top{margin-bottom:9px}
+.edu-main .proj-ic{width:36px;height:36px}
+.card,.lead-card,.proj-card,.cert-card,.ccard{min-width:0}
+
+/* Hasil nyata kepemimpinan organisasi (senada dengan kartu prestasi) */
+.lead-grid{display:grid;grid-template-columns:1fr;gap:15px;margin-top:18px}
+.lead-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px 20px;transition:border-color .25s,transform .25s var(--ease)}
+.lead-card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.lead-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:linear-gradient(135deg,#0ea57a,#059669);border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.lead-card h3{font:700 15.5px var(--fd);color:#fff}
+.lead-card p{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.65}
+.lead-metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+
+/* Kartu ID berlapis: parallax mengikuti sentuhan & sensor, plus goyang saat disentuh */
+.id-glow{position:absolute;inset:-14px;border-radius:26px;background:radial-gradient(circle at 50% 28%,rgba(59,130,246,.30),transparent 62%);filter:blur(6px);pointer-events:none}
+.id-layer{will-change:transform}
+.id-card.shake{animation:idshake .55s var(--ease)}
+@keyframes idshake{0%,100%{margin-left:0}20%{margin-left:-6px}40%{margin-left:5px}60%{margin-left:-4px}80%{margin-left:3px}}
+
+/* Kontak penutup */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+.ccard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:all .25s var(--ease)}
+.ccard:hover{border-color:var(--blue2);transform:translateY(-4px)}
+.ccard .ci{width:42px;height:42px;border-radius:12px;background:rgba(59,130,246,.14);display:grid;place-items:center;margin-bottom:15px}
+.ccard .ci svg{width:19px;height:19px;stroke:var(--blue2);fill:none;stroke-width:1.8}
+.ccard b{display:block;font-size:14.5px;color:#fff}
+.ccard span{font-size:12.5px;color:var(--muted);margin-top:5px;display:block;word-break:break-word}
+.closing{text-align:center;margin-top:30px;color:var(--muted);font-size:14px}
+.closing b{color:var(--blue2);font:700 17px var(--fd);display:block;margin-bottom:8px}
+
+/* ================= Responsif =================
+   HP (<768px): layar penuh seperti aplikasi.
+   Tablet & laptop (≥768px): panel web profesional yang terpusat dan
+   membatasi lebar konten, sehingga sisi kosong tampil rapi (bukan kolom
+   sempit yang melayang di layar lebar). */
+@media (min-width:561px){
+  .page{padding-left:20px;padding-right:20px}
+}
+@media (min-width:768px){
+  .page{padding:98px 28px 152px}
+  .page-inner{
+    max-width:740px;min-height:auto;width:100%;
+    background:linear-gradient(180deg,rgba(20,31,66,.74),rgba(11,18,40,.82));
+    border:1px solid var(--line);border-radius:26px;
+    padding:36px 34px;margin:0 auto 28px;
+    box-shadow:0 30px 80px rgba(2,8,30,.55), inset 0 1px 0 rgba(150,180,255,.08);
+    backdrop-filter:blur(10px)
+  }
+  .page-inner.cover-inner{min-height:calc(100dvh - 230px)}
+}
+@media (min-width:1024px){
+  .stat-grid,.stat-grid.cols4,.contact-grid{grid-template-columns:1fr 1fr}
+  .cert-grid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #loader{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Preloader -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-num"><span id="loadNum">0</span><small>%</small></div>
+    <div class="loader-bar"><i id="loadBar"></i></div>
+    <div class="loader-label">Memuat aset…</div>
+  </div>
+</div>
+
+<!-- Header -->
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<header class="topbar">
+  <a class="brand" href="#p/1" data-goto="0">
+    <span class="brand-mark">F</span>
+    <span>Fakih<small>Portfolio</small></span>
+  </a>
+  <div class="top-right">
+    <button id="audioBtn" aria-pressed="false" aria-label="Putar atau jeda musik latar" title="Putar musik">
+      <svg id="icoSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+      <svg id="icoSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ============ Halaman 1: Cover ============ -->
+<section class="page active" data-title="Cover">
+  <div class="page-inner cover-inner">
+    <div class="cover-grid">
+      <div>
+        <h1><span class="g1">Welcome to</span><span class="g2t">My Portfolio</span></h1>
+        <p class="cover-role">Fakih Akhdan Zuhdi Sibarani — Pendidikan Bahasa Inggris.</p>
+        <p class="cover-bio">Portofolio ini berisi perjalanan fakih dalam pendidikan, pengalaman memimpin organisasi, mengelola kegiatan, mengajar, berwirausaha, serta berbagai pencapaian dan prestasi dalam bidang pencak silat di tingkat daerah hingga nasional.</p>
+        <div class="cover-contact">
+          <a class="chip-contact" href="mailto:fakihsibarani@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>fakihsibarani@gmail.com</a>
+          <a class="chip-contact" href="https://wa.me/6285881707154?text=Halo%20Fakih%2C%20saya%20tertarik%20dengan%20portofolio%20Anda." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 1.9 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>+62 858-8170-7154</a>
+          <span class="chip-contact"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Jakarta Selatan, Indonesia</span>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary" data-goto="1">Mulai Jelajahi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <a class="btn btn-cv" href="assets/cv.pdf" data-cv target="_blank" rel="noopener" title="Buka CV dalam format PDF">Lihat CV (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></a>
+          <a class="btn btn-ghost" href="https://wa.me/6285881707154?text=Halo%20Fakih%2C%20saya%20tertarik%20dengan%20portofolio%20Anda." target="_blank" rel="noopener">Hubungi Saya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+        <div class="findme">
+          <span class="lbl">FIND ME</span>
+          <a class="ficon" href="mailto:fakihsibarani@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+          <a class="ficon" href="https://wa.me/6285881707154" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 1.9 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></a>
+          <a class="ficon" href="https://www.instagram.com/fakih_akhdan" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="id-scene" id="idScene">
+        <div class="id-card" id="idCard">
+          <span class="lanyard id-layer" data-depth="7" aria-hidden="true"></span>
+          <span class="id-glow id-layer" data-depth="18" aria-hidden="true"></span>
+          <div class="id-top id-layer" data-depth="10"><span>PORTFOLIO</span><span class="id-chip">FAKIH</span></div>
+          <div class="id-photo id-layer" data-depth="16">
+            <img id="fotoId" src="foto/1.jpeg" alt="Foto profesional Fakih Akhdan Zuhdi Sibarani" onerror="this.onerror=null;this.classList.add('fail')">
+            <div class="id-photo-fallback"><b></b><span></span></div>
+          </div>
+          <div class="id-role id-layer" data-depth="10"></div>
+          <div class="id-name id-layer" data-depth="12">Fakih Akhdan<br>Zuhdi Sibarani</div>
+          <div class="id-org id-layer" data-depth="8">DKI Jakarta, Indonesia</div>
+          <div class="id-foot id-layer" data-depth="5">2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 2: About Me ============ -->
+<section class="page" data-title="About Me">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">02 — Profil Diri</span>
+      <h2 class="ptitle">About Me</h2>
+      <p class="psub">Perkenalan singkat, latar belakang, dan ringkasan peran yang pernah dijalani.</p>
+    </div>
+    <div class="card">
+      <h3>Profil Singkat</h3>
+      <p class="about-text">Lulusan S1 Pendidikan Bahasa Inggris Universitas Indraprasta PGRI dengan pengalaman dalam kepemimpinan, manajemen operasional, administrasi, dan pengelolaan tim. Terbiasa mengoordinasikan berbagai kegiatan, mengelola anggaran dan administrasi keuangan, menyusun laporan, serta menjalin komunikasi dan negosiasi dengan berbagai pihak. Memiliki kemampuan analitis, interpersonal, dan pemecahan masalah yang baik, serta mampu mengambil keputusan, bekerja secara terstruktur, dan berorientasi pada pencapaian target.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Peran &amp; Pengalaman Ringkas</h3>
+      <div class="chips" style="margin-top:13px">
+        <span class="chip">Ketua UKM Pesilat Unindra</span>
+        <span class="chip">Ketua Pelaksana Mubes UKM Pesilat Unindra 2025</span>
+        <span class="chip">Ketua Divisi Acara — Mubes 2026, DIKLAT, Family Gathering</span>
+        <span class="chip">Divisi Kewirausahaan UKM Pesilat Unindra</span>
+        <span class="chip">Atlet PPLM DKI Jakarta</span>
+        <span class="chip">Guru Bahasa Inggris — PLP SMPN 223 Jakarta</span>
+        <span class="chip">Instruktur Ekstrakurikuler Pencak Silat</span>
+        <span class="chip">Peraih Prestasi Kejuaraan Silat Daerah &amp; Nasional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 3: Education ============ -->
+<section class="page" data-title="Education">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">03 — Riwayat Pendidikan</span>
+      <h2 class="ptitle">Education</h2>
+      <p class="psub">Pendidikan formal kependidikan Bahasa Inggris, skripsi penelitian kuantitatif, dan proyek akademik yang dihasilkan selama studi.</p>
+    </div>
+    <div class="card role-card edu-main">
+      <span class="role-org">Universitas Indraprasta PGRI</span>
+      <h3 style="margin-top:6px">S1 Pendidikan Bahasa Inggris</h3>
+      <span class="role-period">Sep 2022 – Nov 2026 · IPK 3,44 / 4,00</span>
+      <ul class="blist">
+        <li>Lulusan program studi kependidikan dengan fokus perencanaan pembelajaran dan pengajaran Bahasa Inggris di kelas.</li>
+        <li>Menjalani Praktik Pengenalan Lapangan Persekolahan (PLP) di SMPN 223 Jakarta Timur dan mengajar ±30 siswa kelas VIII.</li>
+        <li>Menyusun RPP Bahasa Inggris lengkap dengan metode, media pembelajaran, dan evaluasi pembelajaran.</li>
+      </ul>
+      <div class="proj-subhead"><span>Karya &amp; Proyek Akademik Selama Studi</span></div>
+      <div class="proj-grid">
+        <article class="proj-card">
+          <div class="proj-top">
+            <span class="proj-ic"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
+            <span class="proj-tag">Skripsi · Penelitian Kuantitatif</span>
+          </div>
+          <h3>Persepsi Siswa dalam Penggunaan ChatGPT terhadap Hasil Belajar Bahasa Inggris Kelas VIII SMPN 223 Jakarta Timur</h3>
+          <p>Penelitian kuantitatif: menyusun instrumen, mengolah data persepsi siswa kelas VIII SMPN 223 Jakarta Timur terhadap ChatGPT, serta menyusun laporan skripsi secara tertib.</p>
+        </article>
+        <article class="proj-card">
+          <div class="proj-top">
+            <span class="proj-ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+            <span class="proj-tag">Desain Buku Pembelajaran</span>
+          </div>
+          <h3>Desain Buku Belajar Bahasa Inggris (Flipbook Digital)</h3>
+          <p>Mengembangkan materi buku belajar Bahasa Inggris dalam format buku digital interaktif yang dibuka di HP, tablet, maupun laptop.</p>
+          <a class="proj-link" href="https://heyzine.com/flip-book/d08c638322.html" target="_blank" rel="noopener">Buka Buku Digital <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </article>
+        <article class="proj-card">
+          <div class="proj-top">
+            <span class="proj-ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4"/></svg></span>
+            <span class="proj-tag">Tugas Kelompok · Multimedia</span>
+          </div>
+          <h3>Project Video Animasi Pembelajaran</h3>
+          <p>Menyusun konsep dan naskah video animasi tugas kelompok; merancang alur visual, mengedit foto dan video, serta menyusun narasi dan suara pendukung dengan CapCut/Canva.</p>
+        </article>
+        <article class="proj-card">
+          <div class="proj-top">
+            <span class="proj-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg></span>
+            <span class="proj-tag">Tugas Kelompok · Akademik</span>
+          </div>
+          <h3>Project Penyusunan Jurnal Akademik</h3>
+          <p>Berkontribusi dalam jurnal tugas kelompok: mengumpulkan referensi, menyusun kerangka tulisan, mengolah materi, serta merapikan struktur dan sitasi karya tulis ilmiah.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="stat-grid" style="margin-top:16px">
+      <div class="stat"><b>507</b><span>Skor English Proficiency Test (EPT) sebagai bukti bahasa Inggris akademik.</span></div>
+      <div class="stat"><b>MS Office</b><span>Sertifikat kursus komputer perkantoran: Word, Excel, PowerPoint, Acces.</span></div>
+      <div class="stat"><b>English Course</b><span>Sertifikat kursus Bahasa Inggris sebagai penunjang pengajaran.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 4: Core Competencies ============ -->
+<section class="page" data-title="Core Competencies">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">04 — Keahlian Utama</span>
+      <h2 class="ptitle">Core Competencies</h2>
+      <p class="psub"></p>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="skill-group">
+          <h4>Hard Skills</h4>
+          <div class="chips">
+            <span class="chip">Bahasa Inggris</span><span class="chip">Mengajar &amp; Membimbing</span><span class="chip">Manajemen Kelas</span>
+            <span class="chip">Microsoft Word</span><span class="chip">Microsoft Excel</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Acces</span>
+            <span class="chip">Data Entry</span><span class="chip">Data Management</span><span class="chip">Spreadsheet Management</span>
+            <span class="chip">Email Management</span><span class="chip">Calendar Management</span><span class="chip">Inventory Management</span>
+            <span class="chip">Penyusunan Laporan</span><span class="chip">Administrasi Dokumen</span><span class="chip">Filing &amp; Archiving</span>
+            <span class="chip">Correspondence Handling</span><span class="chip">Business Correspondence</span><span class="chip">Meeting Administration</span>
+            <span class="chip">Interviewing Skills</span><span class="chip">Pemanfaatan AI</span>
+            <span class="chip">Desain Grafis</span><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">HTML</span><span class="chip">Editing Foto &amp; Video</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="skill-group">
+          <h4>Soft Skills</h4>
+          <div class="chips">
+            <span class="chip">Komunikasi</span><span class="chip">Public Speaking</span><span class="chip">Leadership</span>
+            <span class="chip">Negosiasi</span><span class="chip">Teamwork</span><span class="chip">Problem Solving</span>
+            <span class="chip">Manajemen Waktu</span><span class="chip">Adaptasi Cepat</span><span class="chip">Disiplin &amp; Tanggung Jawab</span>
+            <span class="chip">Perencanaan &amp; Pengorganisasian</span><span class="chip">Orientasi Pelayanan</span><span class="chip">Ketelitian</span>
+            <span class="chip">Kreativitas</span><span class="chip">Inisiatif</span><span class="chip">Berpikir Kritis</span>
+            <span class="chip">Pengambilan Keputusan</span><span class="chip">Manajemen Konflik</span><span class="chip">Emotional Intelligence</span>
+            <span class="chip">Empathy</span><span class="chip">Active Listening</span><span class="chip">Interpersonal Skills</span>
+            <span class="chip">Confidentiality</span><span class="chip">Analytical Thinking</span><span class="chip">Decision Making</span>
+            <span class="chip">Persuasion Skills</span><span class="chip">Professional Ethics</span><span class="chip">Attention to Detail</span>
+            <span class="chip">Multitasking</span><span class="chip">Proactive Attitude</span><span class="chip">Patience</span><span class="chip">Responsiveness</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 5: Work Experience ============ -->
+<section class="page" data-title="Work Experience">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">05 — Pengalaman Kerja</span>
+      <h2 class="ptitle">Work Experience</h2>
+      <p class="psub">Pengalaman mengajar di sekolah dan pelatih ekstrakurikuler pencak silat.</p>
+    </div>
+    <div class="g2">
+      <div class="card role-card">
+        <h3>Guru Bahasa Inggris — PLP</h3>
+        <span class="role-org">SMPN 223 Jakarta · Jakarta, Indonesia</span>
+        <span class="role-period">Sep 2025 – Des 2025</span>
+        <ul class="blist">
+          <li>Mengajar Bahasa Inggris kepada kurang lebih 30 siswa di satu kelas sesuai materi dan rencana pembelajaran yang telah disusun.</li>
+          <li>Menyusun RPP Bahasa Inggris lengkap dengan metode dan media pembelajaran.</li>
+          <li>Mendampingi siswa dan membantu mengelola kelas agar suasana belajar kondusif lewat komunikasi yang baik dengan siswa dan tenaga pendidik.</li>
+          <li>Berkoordinasi dengan guru dan staf sekolah dalam pelaksanaan kegiatan harian selama program PLP.</li>
+          <li>Melaksanakan piket gerbang untuk memantau keluar-masuk warga sekolah dan tamu demi keamanan serta ketertiban sekolah.</li>
+        </ul>
+      </div>
+      <div class="col-stack">
+        <div class="card role-card">
+          <h3>Instruktur / Guru Pencak Silat</h3>
+          <span class="role-org">SSJ · Ekstrakurikuler Sekolah, Jakarta, Indonesia</span>
+          <span class="role-period">Sep 2025 – Sekarang</span>
+          <ul class="blist">
+            <li>Melatih siswa dalam teknik dasar hingga lanjutan pencak silat sebagai instruktur ekstrakurikuler.</li>
+            <li>Menyusun materi dan metode latihan sesuai kemampuan siswa.</li>
+            <li>Membimbing dan mengevaluasi teknik, disiplin, serta sportivitas siswa.</li>
+            <li>Memastikan latihan berlangsung aman, tertib, dan sesuai standar keselamatan.</li>
+            <li>Berkoordinasi dengan pihak sekolah terkait jadwal dan kebutuhan ekstrakurikuler.</li>
+          </ul>
+        </div>
+        <div class="card role-card">
+          <h3>Atlet PPLM DKI Jakarta</h3>
+          <span class="role-org">Pembinaan atlet pencak silat tingkat DKI Jakarta</span>
+          <span class="role-period">Apr 2023 – Jun 2023</span>
+          <ul class="blist">
+            <li>Mengikuti pembinaan dan latihan rutin atlet PPLM DKI Jakarta untuk persiapan pertandingan tingkat daerah dan nasional.</li>
+            <li></li>
+            <li>Menjaga kebugaran fisik, teknik, dan mental bertanding secara konsisten di sela kegiatan kuliah dan mengajar.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 6: Organizational Experience ============ -->
+<section class="page" data-title="Organizational Experience">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">06 — Pengalaman Organisasi</span>
+      <h2 class="ptitle">Organizational Experience</h2>
+      <p class="psub">Kepemimpinan tertinggi UKM Pesilat Unindra dan pengembangan unit usaha.</p>
+    </div>
+    <div class="g2">
+      <div class="card role-card">
+        <h3>Ketua Organisasi / Ketua Umum</h3>
+        <span class="role-org">UKM Pesilat Unindra · Masa bakti 2025–2026</span>
+        <span class="role-period">Feb 2025 – Feb 2026</span>
+        <ul class="blist">
+          <li>Memimpin kepengurusan 15 orang di 5 divisi (BPH, Sekretaris, Bendahara, Divisi Prestasi, Kewirausahaan, serta Humas-Publikasi-Dokumentasi), menyusun program kerja satu periode, dan menjalankan 7 kegiatan utama hingga Musyawarah Besar.</li>
+          <li>Membawa tim bertanding di 3 provinsi (Jakarta, Madiun, Bogor): Invitasi Bela Diri Mahasiswa 20–22 Mei 2025 di GOR Cempaka Putih; PORSENASMA 5–9 Agustus 2025 di Madiun dengan 8 atlet dan 3 medali perunggu; Legend Sport Series 5–7 September 2025 di Gymnasium SV IPB Bogor dengan 10 atlet meraih Juara Umum 3 Tingkat Dewasa (4 Emas, 2 Perak, 4 Perunggu).</li>
+          <li>Menyelenggarakan Try In antarkampus 29 Juni 2025 di Aula ASKU HANKAM Depok dengan ±40–50 peserta bersama UKM Pencak Silat Universitas Mercu Buana, dengan undangan juga ke UKM STKIP Kusuma Negara.</li>
+          <li>Mengajukan proposal permohonan dana ke pimpinan universitas dan memperoleh dana lembaga Rp4.000.000 (Invitasi Rp1.500.000 dan LSS Rp2.500.000) serta dana Divisi Kewirausahaan Rp1.112.000; mengelola 27 surat keluar dan 21 surat masuk dari BEM, DPM, KPU, dan UKM lain.</li>
+          <li>Mengawasi kas dengan total pemasukan lebih dari Rp14.000.000 selama 12 bulan, didukung laporan keuangan bulanan, bukti transaksi, dan saldo akhir bulan yang selalu positif; kegiatan Family Gathering juga membukukan keuntungan Rp450.000.</li>
+          <li>Menjalankan latihan rutin 2 kali seminggu melalui 38 pertemuan kepelatihan dan 59 kali sewa GOR dengan total biaya lebih dari Rp10.000.000, dilengkapi perlengkapan P3K dan SOP keselamatan latihan.</li>
+          <li>Mengembangkan kewirausahaan UKM: penjualan takjil Ramadhan, bazar kampus, serta produksi seragam PDH pengurus, jersey, dan tas untuk lebih dari 46 anggota guna menambah pemasukan kas.</li>
+          <li>Membangun branding digital melalui jadwal latihan H-1 di WhatsApp, Instagram, dan TikTok; konten Reels/TikTok mingguan dengan target 1 juta views; merekrut anggota baru melalui Pekan Pengenalan UKM (30 Agustus &amp; 6 September 2025) dan brosur; mengarsipkan dokumentasi kegiatan di Google Drive.</li>
+          <li>Mendidik calon anggota melalui bazar kaderisasi dan DIKLAT 30 Januari 2026 di bidang kepemimpinan, manajemen organisasi, dan berpikir kritis.</li>
+        </ul>
+        <div class="metric-row"><span class="metric">15 pengurus · 5 divisi</span><span class="metric">7 kegiatan</span><span class="metric">Juara Umum 3 LSS</span><span class="metric">4 Emas · 2 Perak · 4 Perunggu</span><span class="metric">27 surat keluar / 21 masuk</span><span class="metric">Kas &gt; Rp14 jt</span></div>
+      </div>
+      <div class="card role-card">
+        <h3>Divisi Kewirausahaan</h3>
+        <span class="role-org">UKM Pesilat Unindra</span>
+        <span class="role-period">Des 2023 – Feb 2025</span>
+        <ul class="blist">
+          <li>Melaksanakan penjualan jersey, jaket, baju silat, dan aksesoris UKM dengan kurang lebih 100 pesanan.</li>
+          <li>Bernegosiasi dengan vendor terkait kualitas, harga, dan produksi barang.</li>
+          <li>Mengelola pesanan, pembayaran, dan distribusi merchandise kepada anggota.</li>
+          <li>Menjalankan penjualan makanan ringan seperti keripik dan basreng melalui promosi online untuk meningkatkan pemasukan kas UKM.</li>
+          <li>Menjalankan penjualan makanan dan minuman selama bulan Ramadhan serta event tertentu sebagai sumber pemasukan tambahan bagi UKM.</li>
+        </ul>
+        <div class="metric-row"><span class="metric">±100 pesanan</span><span class="metric">Negosiasi vendor</span><span class="metric">Pemasukan kas tambahan</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 7: Project & Event Management ============ -->
+<section class="page" data-title="Project &amp; Event Management">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">07 — Manajemen Proyek &amp; Acara</span>
+      <h2 class="ptitle">Project &amp; Event Management</h2>
+      <p class="psub">Rangkaian kepanitiaan acara yang dipimpin, dari Musyawarah Besar hingga diklat dan Family Gathering.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">Okt 2024 – Feb 2025</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card">
+          <div class="role-card">
+            <h3>Ketua Pelaksana — Mubes UKM Pesilat Unindra 2025</h3>
+            <ul class="blist">
+              <li>Memimpin kepanitiaan 17 orang yang terdiri dari panitia inti, 6 divisi, dan struktur sidang untuk menyukseskan acara Mubes.</li>
+              <li>Mengelola anggaran Rp1.000.000 dari kampus untuk konsumsi, perlengkapan, dan publikasi; acara dihadiri ±45 peserta di Aula PGRI Kampus A Unindra.</li>
+              <li>Mengoordinasikan divisi sekretaris, bendahara, acara, dan pimpinan sidang agar sidang formal serta administrasi berjalan tertib.</li>
+              <li>Mendelegasikan tugas dan memantau progres tiap divisi lewat rapat koordinasi mingguan sehingga persiapan selesai sebelum hari-H.</li>
+              <li>Menyelesaikan kendala di lapangan tanpa mengganggu jalannya acara, lalu menyusun laporan pertanggungjawaban kegiatan dan penggunaan dana.</li>
+            </ul>
+            <div class="metric-row"><span class="metric">17 panitia · 6 divisi</span><span class="metric">±45 peserta</span><span class="metric">Anggaran Rp1.000.000</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Apr 2025 – Jun 2025</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card">
+          <div class="role-card">
+            <h3>Ketua Divisi Acara — Family Gathering UKM Pesilat Unindra</h3>
+            <ul class="blist">
+              <li>Memimpin tim divisi acara beranggotakan 2 orang untuk merancang konsep dan rangkaian acara Family Gathering.</li>
+              <li>Menyusun timeline dan mengoordinasikan teknis pelaksanaan bersama panitia agar kegiatan berjalan sesuai jadwal.</li>
+              <li>Mengoordinasikan lokasi, transportasi, dan konsumsi bersama divisi lain serta menjaga kelancaran dan suasana acara yang kondusif dan menyenangkan.</li>
+              <li>Kegiatan membukukan keuntungan bersih Rp450.000 yang menjadi pemasukan kas organisasi.</li>
+            </ul>
+            <div class="metric-row"><span class="metric">Tim acara 2 orang</span><span class="metric">Untung Rp450.000</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Okt 2025 – Feb 2026</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card">
+          <div class="role-card">
+            <h3>Ketua Divisi Acara — DIKLAT UKM Pesilat Unindra</h3>
+            <ul class="blist">
+              <li>Memimpin tim divisi acara beranggotakan 3 orang untuk merancang dan menjalankan Diklat dengan tema “Membangun Generasi yang Tangguh sebagai Pondasi untuk Prestasi Mendatang”.</li>
+              <li>Menyusun jadwal dan rundown kegiatan sehingga seluruh sesi berjalan sesuai rencana; pelaksanaan di Gedung DKV Lantai 4 Kampus A Unindra.</li>
+              <li>Mengoordinasikan pelatih/pemateri dan divisi lain agar kegiatan berjalan lancar bagi ±10 peserta calon anggota.</li>
+              <li>Menyusun SOP keselamatan latihan dan penanganan kondisi darurat, serta mengevaluasi hasil lewat feedback peserta dan menyusun laporan pertanggungjawaban.</li>
+            </ul>
+            <div class="metric-row"><span class="metric">Tim acara 3 orang</span><span class="metric">±10 peserta</span><span class="metric">SOP keselamatan latihan</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Okt 2025 – Feb 2026</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card">
+          <div class="role-card">
+            <h3>Ketua Divisi Acara — Mubes UKM Pesilat Unindra 2026</h3>
+            <ul class="blist">
+              <li>Memimpin tim divisi acara beranggotakan 2 orang untuk merancang dan mengeksekusi rangkaian acara Mubes dengan tema “Membangun dan Memperkuat Organisasi Silat melalui Regenerasi Pesilat yang Berkelanjutan”.</li>
+              <li>Menyusun rundown, alur sidang, dan SOP acara sehingga pada hari-H kegiatan berjalan sesuai jadwal dengan ±60 peserta dari 6 delegasi/ranting di Aula PGRI Kampus A.</li>
+              <li>Mengoordinasikan 6 divisi dan pihak eksternal seperti kampus serta pelatih agar semua kebutuhan acara terpenuhi.</li>
+              <li>Mengelola kebutuhan acara dengan anggaran Rp500.000, menekan biaya sebesar 10% lewat negosiasi vendor, dan mengambil keputusan cepat saat ada perubahan venue atau jadwal tanpa mengganggu jalannya sidang.</li>
+              <li>Memimpin evaluasi pasca-acara dan menyusun laporan pertanggungjawaban sebagai bahan perbaikan kepengurusan berikutnya.</li>
+            </ul>
+            <div class="metric-row"><span class="metric">±60 peserta · 6 delegasi</span><span class="metric">Anggaran Rp500.000</span><span class="metric">Hemat 10%</span></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 8: Administrative & Financial Management ============ -->
+<section class="page" data-title="Administrative &amp; Financial">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">08 — Administrasi &amp; Keuangan</span>
+      <h2 class="ptitle">Administrative &amp; Financial Management</h2>
+      <p class="psub">Pengelolaan kas, pelaporan keuangan, administrasi surat, proposal pendanaan, dan anggaran kegiatan.</p>
+    </div>
+    <div class="stat-grid cols4">
+      <div class="stat"><b>&gt; Rp14 jt</b><span>Total pemasukan kas organisasi selama 12 bulan kepengurusan</span></div>
+      <div class="stat"><b>27 / 21</b><span>Surat keluar dan surat masuk dari BEM, DPM, KPU KBM, dan UKM lain</span></div>
+      <div class="stat"><b>Rp4 jt</b><span>Dana lembaga dari proposal kejuaraan Invitasi dan LSS 2025</span></div>
+      <div class="stat"><b>Rp1,11 jt</b><span>Dana Divisi Kewirausahaan yang dikelola untuk operasional unit usaha</span></div>
+      <div class="stat"><b>59 ×</b><span>Sewa GOR latihan rutin dengan total biaya lebih dari Rp10.000.000</span></div>
+      <div class="stat"><b>38 ×</b><span>Pertemuan latihan 2 kali seminggu, lengkap dengan laporan kas bulanan</span></div>
+      <div class="stat"><b>Rp450 rb</b><span>Keuntungan bersih Family Gathering yang disetor ke kas UKM</span></div>
+      <div class="stat"><b>Rp500 rb</b><span>Anggaran Mubes 2026 yang dikelola, dihemat 10% lewat negosiasi vendor</span></div>
+    </div>
+    <div class="g2" style="margin-top:16px">
+      <div class="card role-card">
+        <h3>Tata Kelola Keuangan</h3>
+        <ul class="blist">
+          <li>Memantau pemasukan dan pengeluaran kas organisasi setiap periode kepengurusan, termasuk kas wajib anggota, pendaftaran maba, dan hasil unit usaha.</li>
+          <li>Menyusun laporan keuangan bulanan beserta bukti transaksi dan saldo akhir bulan yang selalu positif.</li>
+          <li>Mengelola anggaran konsumsi, perlengkapan, publikasi, sewa GOR dan gudang, transport pelatih, serta perlengkapan P3K latihan.</li>
+          <li>Mencatat pemasukan non-kejuan: dana Divisi Kewirausahaan Rp1.112.000 dan keuntungan Family Gathering Rp450.000 ke dalam buku kas.</li>
+        </ul>
+      </div>
+      <div class="card role-card">
+        <h3>Administrasi Surat &amp; Proposal</h3>
+        <ul class="blist">
+          <li>Mengelola 27 surat keluar: surat tugas pengurus, permohonan dana, dispensasi, izin peminjaman tempat dan prasarana, undangan antar-UKM, serta SP internal.</li>
+          <li>Mengarsipkan 21 surat masuk dari BEM, DPM, KPU KBM, dan UKM mitra kerja sesuai nomor dan tanggal surat.</li>
+          <li>Menyusun proposal pengajuan dana untuk Invitasi, Legend Sport Series, kegiatan KWU, dan Mubes 2026, beserta laporan pertanggungjawaban dan LPM/LPJ kegiatan.</li>
+          <li>Mengadministrasikan surat keterangan dan dispensasi anggota yang berlatih atau berkegiatan saat jam kerja/kuliah.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 9: Entrepreneurship & Business ============ -->
+<section class="page" data-title="Entrepreneurship">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">09 — Kewirausahaan</span>
+      <h2 class="ptitle">Entrepreneurship &amp; Business Experience</h2>
+      <p class="psub">Unit bisnis UKM: merchandise, negosiasi vendor, layanan pesanan, dan penjualan makanan-minuman.</p>
+    </div>
+    <div class="g2">
+      <div class="card role-card">
+        <h3>Merchandise &amp; Negosiasi Vendor</h3>
+        <ul class="blist">
+          <li>Menjual jersey, jaket, baju silat, dan aksesoris UKM dengan kurang lebih 100 pesanan.</li>
+          <li>Memproduksi seragam PDH pengurus (Mei 2025) serta jersey dan tas anggota (Desember 2025) melalui konveksi vendor terpercaya.</li>
+          <li>Bernegosiasi dengan vendor atas kualitas bahan, harga produksi, dan ketepatan waktu pengerjaan.</li>
+          <li>Mengelola pemesanan seragam untuk kebutuhan identitas organisasi dan latihan hingga lebih dari 46 anggota.</li>
+        </ul>
+        <div class="metric-row"><span class="metric">±100 pesanan</span><span class="metric">46+ anggota merchandise</span><span class="metric">Negosiasi vendor</span></div>
+      </div>
+      <div class="card role-card">
+        <h3>Pesanan, Pembayaran, dan F&amp;B</h3>
+        <ul class="blist">
+          <li>Mencatat pesanan, pembayaran, dan distribusi merchandise kepada anggota sampai barang diterima.</li>
+          <li>Menjual takjil Ramadhan (2–4 Maret 2025, Jl. Akses UI No.62 Tugu, Depok) serta keripik, basreng, dan camilan lain lewat promosi online sebagai pemasukan harian kas UKM.</li>
+          <li>Menyelenggarakan bazar kampus pada 23–28 Mei 2025 dan 8–12 Desember 2025 di Kampus B Unindra, serta menjual makanan-minuman saat event tertentu.</li>
+          <li>Mencatat dana Divisi Kewirausahaan Rp1.112.000 sebagai pemasukan tambahan kas organisasi di luar dana kegiatan kampus.</li>
+        </ul>
+        <div class="metric-row"><span class="metric">Dana KWU Rp1.112.000</span><span class="metric">Bazar 2 periode di kampus</span><span class="metric">Takjil Ramadhan</span><span class="metric">Kas tambahan UKM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 10: Achievements ============ -->
+<section class="page" data-title="Achievements">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">10 — Prestasi &amp; Hasil Kerja</span>
+      <h2 class="ptitle">Achievements</h2>
+      <p class="psub">Raihan pribadi di kejuaraan pencak silat tersusun dari tahun terlama ke terbaru, diikuti hasil nyata kepemimpinan organisasi.</p>
+    </div>
+
+    <div class="card" style="padding:16px 20px;margin-bottom:16px">
+      <h3 style="font:700 15.5px var(--fd);color:#fff">Prestasi Pribadi — Kejuaraan Pencak Silat</h3>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:6px">Tingkat daerah Jabodetabek dan nasional · diurutkan dari tahun terlama ke terbaru.</p>
+    </div>
+
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">Juli 2022</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card"><div class="role-card">
+          <span class="rank-badge">JUARA 1 · PESILAT TERBAIK</span>
+          <h3>Kelas B — Kategori Dewasa</h3>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Tournament Pencak Silat KPS Nusantara.</p>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">September 2022</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card"><div class="role-card">
+          <span class="rank-badge">JUARA 2</span>
+          <h3>Kelas B Putra — Kategori Dewasa · Tingkat Nasional</h3>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Kejuaraan Bharaduta Championship 3 “Piala Mempora RI” Tingkat Nasional.</p>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Oktober 2022</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card"><div class="role-card">
+          <span class="rank-badge">JUARA 1 · PESILAT TERBAIK</span>
+          <h3>Kelas B — Kategori Dewasa · Tingkat Nasional</h3>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Kejuaraan Nasional Pencak Silat Prestasi Jakarta Silat Competition 3.</p>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Agustus 2023</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card"><div class="role-card">
+          <span class="rank-badge">JUARA 1</span>
+          <h3>Kelas B Putra — Kategori Dewasa · Tingkat Nasional</h3>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Kejuaraan Pencak Silat Banten Open Tournament 2023.</p>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Mei 2024</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card"><div class="role-card">
+          <span class="rank-badge">JUARA 1</span>
+          <h3>Kelas B Putra — Kategori Dewasa · Tingkat Nasional</h3>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Kejuaraan Pencak Silat Jakarta Nasional Championship II Tahun 2024.</p>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">November 2024</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card"><div class="role-card">
+          <span class="rank-badge">JUARA 3</span>
+          <h3>Kelas A Dewasa Putra · Tingkat Nasional</h3>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Kejuaraan Invitasi Cabang Olahraga Beladiri Mahasiswa Tahun 2024.</p>
+        </div></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Agustus 2025</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body"><div class="card"><div class="role-card">
+          <span class="rank-badge">JUARA 3</span>
+          <h3>Kelas A Putra — Kategori Dewasa · Tingkat Nasional</h3>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">PORSENASMA V PT PGRI 2025, Madiun, Jawa Timur.</p>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px 20px;margin-top:22px">
+      <h3 style="font:700 15.5px var(--fd);color:#fff">Hasil Nyata Kepemimpinan Organisasi</h3>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:6px">Capian kuantitatif selama memimpin UKM Pesilat Unindra periode 2025–2026.</p>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-card">
+        <span class="lead-badge">PRESTASI TIM · LSS 2025</span>
+        <h3>Juara Umum 3 Tingkat Dewasa — Legend Sport Series Championship, Bogor</h3>
+        <p>Menurunkan 10 atlet di Gymnasium SV IPB Bogor, 5–7 September 2025, dengan raihan 4 Emas, 2 Perak, dan 4 Perunggu sekaligus Juara Umum 3 Tingkat Dewasa.</p>
+        <div class="lead-metrics"><span class="metric">10 atlet</span><span class="metric">4 Emas · 2 Perak · 4 Perunggu</span></div>
+      </div>
+      <div class="lead-card">
+        <span class="lead-badge">TIM KEJUARAAN · 3 PROVINSI</span>
+        <h3>Membawa Tim ke Invitasi, PORSENASMA, dan LSS</h3>
+        <p>Membina tim di Jakarta, Madiun, dan Bogor: Invitasi Bela Diri Mahasiswa Mei 2025, PORSENASMA Madiun 5–9 Agustus 2025 dengan 8 atlet dan 3 medali perunggu, serta LSS Bogor September 2025.</p>
+        <div class="lead-metrics"><span class="metric">8 atlet PORSENASMA</span><span class="metric">3 medali perunggu</span><span class="metric">3 provinsi</span></div>
+      </div>
+      <div class="lead-card">
+        <span class="lead-badge">KEUANGAN SEHAT</span>
+        <h3>Kas Organisasi Terkelola dan Selalu Positif</h3>
+        <p>Total pemasukan kas lebih dari Rp14.000.000 selama 12 bulan, dana lembaga Rp4.000.000 dari proposal kejuaraan, laporan keuangan bulanan dengan bukti transaksi, dan saldo akhir bulan yang selalu positif.</p>
+        <div class="lead-metrics"><span class="metric">Kas &gt; Rp14 jt</span><span class="metric">Dana lembaga Rp4 jt</span><span class="metric">Laporan bulanan</span></div>
+      </div>
+      <div class="lead-card">
+        <span class="lead-badge">MANAJEMEN ACARA</span>
+        <h3>7 Kegiatan 1 Periode Berjalan Tertib</h3>
+        <p>Mubes 2026 dihadiri ±60 peserta dari 6 delegasi dengan anggaran Rp500.000 dan hemat 10%; Try In antarkampus ±40–50 peserta bersama UKM Mercu Buana; DIKLAT kaderisasi 30 Januari 2026.</p>
+        <div class="lead-metrics"><span class="metric">±60 peserta Mubes</span><span class="metric">6 delegasi</span><span class="metric">Hemat biaya 10%</span></div>
+      </div>
+      <div class="lead-card">
+        <span class="lead-badge">ADMINISTRASI &amp; OPERASIONAL</span>
+        <h3>Birokrasi Surat, Proposal, dan Latihan Rutin</h3>
+        <p>27 surat keluar dan 21 surat masuk dikelola rapi; proposal dana untuk Invitasi, LSS, KWU, dan Mubes; latihan rutin 2 kali seminggu melalui 38 pertemuan dan 59 kali sewa GOR; dokumentasi diarsipkan di Google Drive.</p>
+        <div class="lead-metrics"><span class="metric">27 keluar / 21 masuk</span><span class="metric">38 latihan</span><span class="metric">59 sewa GOR</span></div>
+      </div>
+      <div class="lead-card">
+        <span class="lead-badge">SDM, BISNIS &amp; BRANDING</span>
+        <h3>Pengembangan Anggota, Unit Usaha, dan Media Digital</h3>
+        <p>Merchandise untuk lebih dari 46 anggota, dana Divisi KWU Rp1.112.000, keuntungan Family Gathering Rp450.000, rekrutmen melalui Pekan Pengenalan UKM, serta konten Reels/TikTok mingguan dengan target 1 juta views.</p>
+        <div class="lead-metrics"><span class="metric">46+ anggota</span><span class="metric">Dana KWU Rp1,11 jt</span><span class="metric">Target 1 juta views</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 11: Certifications ============ -->
+<section class="page" data-title="Certifications">
+  <div class="page-inner">
+    <div class="phead">
+      <span class="eyebrow">11 — Sertifikat</span>
+      <h2 class="ptitle">Certifications</h2>
+      <p class="psub">Sertifikat akademik, kursus, praktik mengajar, organisasi, dan kepanitiaan organisasi.</p>
+    </div>
+    <div class="cert-group">
+      <h3 class="cert-group-title">Akademik &amp; Kursus</h3>
+      <div class="cert-grid">
+        <article class="cert-card">
+          <label class="cert-photo">
+            <input type="file" accept="image/*">
+            <img src="foto/SERTIFIKAT EPT.jpeg" alt="Sertifikat EPT skor 507" onerror="this.onerror=null;this.classList.add('fail')">
+            <span class="cert-ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><b>EPT Skor 507</b><span>Ketuk untuk memilih foto</span></span>
+          </label>
+          <div class="cert-cap"><b>Sertifikat EPT — Skor 507</b><span>English Proficiency Test sebagai bukti kemampuan bahasa Inggris akademik.</span></div>
+        </article>
+        <article class="cert-card">
+          <label class="cert-photo">
+            <input type="file" accept="image/*">
+            <img src="foto/SERTIFIKAT PLP.jpeg" alt="Sertifikat PLP SMPN 223 Jakarta" onerror="this.onerror=null;this.classList.add('fail')">
+            <span class="cert-ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><b>PLP SMPN 223</b><span>Ketuk untuk memilih foto</span></span>
+          </label>
+          <div class="cert-cap"><b>Sertifikat PLP SMPN 223 Jakarta</b><span>Praktik Pengenalan Lapangan Persekolahan (PLP) sebagai Guru Bahasa Inggris kelas VIII.</span></div>
+        </article>
+        <article class="cert-card">
+          <label class="cert-photo">
+            <input type="file" accept="image/*">
+            <img src="foto/SERTIFIKAT KURSUS KOMPUTER.jpeg" alt="Sertifikat kursus komputer" onerror="this.onerror=null;this.classList.add('fail')">
+            <span class="cert-ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><b>Kursus Komputer</b><span>Ketuk untuk memilih foto</span></span>
+          </label>
+          <div class="cert-cap"><b>Sertifikat Kursus Komputer</b><span>Microsoft Word, Excel, PowerPoint, dan keterampilan perkantoran dasar.</span></div>
+        </article>
+        <article class="cert-card">
+          <label class="cert-photo">
+            <input type="file" accept="image/*">
+            <img src="foto/SERTIFIKAT KURSUS BAHASA INGGRIS.jpeg" alt="Sertifikat kursus Bahasa Inggris" onerror="this.onerror=null;this.classList.add('fail')">
+            <span class="cert-ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><b>Kursus Bahasa Inggris</b><span>Ketuk untuk memilih foto</span></span>
+          </label>
+          <div class="cert-cap"><b>Sertifikat Kursus Bahasa Inggris</b><span>Penunjang keterampilan Bahasa Inggris untuk pembelajaran dan komunikasi.</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="cert-group">
+      <h3 class="cert-group-title">Organisasi UKM Pesilat Unindra</h3>
+      <div class="cert-grid">
+        <article class="cert-card">
+          <label class="cert-photo">
+            <input type="file" accept="image/*">
+            <img src="foto/SERTIFIKAT KETUA UKM.jpg" alt="Sertifikat Ketua Umum UKM Pesilat Unindra" onerror="this.onerror=null;this.classList.add('fail')">
+            <span class="cert-ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><b>Ketua Umum UKM</b><span>Ketuk untuk memilih foto</span></span>
+          </label>
+          <div class="cert-cap"><b>Sertifikat Ketua Umum UKM Pesilat Unindra</b><span>Ketua Organisasi periode Februari 2025 – Februari 2026.</span></div>
+        </article>
+        <article class="cert-card">
+          <label class="cert-photo">
+            <input type="file" accept="image/*">
+            <img src="foto/SERTIFIKAT DIVISI KWU.jpg" alt="Sertifikat Divisi Kewirausahaan UKM Pesilat Unindra" onerror="this.onerror=null;this.classList.add('fail')">
+            <span class="cert-ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><b>Divisi Kewirausahaan</b><span>Ketuk untuk memilih foto</span></span>
+          </label>
+          <div class="cert-cap"><b>Sertifikat Divisi Kewirausahaan UKM</b><span>Anggota Divisi Kewirausahaan UKM Pesilat Unindra, Desember 2023 – Februari 2025.</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="cert-group">
+      <h3 class="cert-group-title">Kepanitiaan Kegiatan</h3>
+      <div class="cert-grid">
+        <article class="cert-card">
+          <label class="cert-photo">
+            <input type="file" accept="image/*">
+            <img src="foto/SERTIFIKAT DIVISI ACARA.jpg" alt="Sertifikat panitia DIKLAT UKM Pesilat Unindra" onerror="this.onerror=null;this.classList.add('fail')">
+            <span class="cert-ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg><b>Panitia DIKLAT</b><span>Ketuk untuk memilih foto</span></span>
+          </label>
+          <div class="cert-cap"><b>Sertifikat Panitia DIKLAT UKM Pesilat Unindra</b><span>Panitia Pendidikan dan Latihan (Diklat) UKM Pesilat Unindra.</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Halaman 12: Contact Information ============ -->
+<section class="page" data-title="Contact">
+  <div class="page-inner">
+    <div class="phead" style="text-align:center">
+      <span class="eyebrow" style="justify-content:center">12 — Penutup</span>
+      <h2 class="ptitle">Contact Information</h2>
+      <p class="psub" style="margin-inline:auto"></p>
+    </div>
+    <div class="contact-grid">
+      <a class="ccard" href="https://wa.me/6285881707154?text=Halo%20Fakih%2C%20saya%20tertarik%20dengan%20portofolio%20Anda." target="_blank" rel="noopener">
+        <div class="ci"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 1.9 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></div>
+        <b>WhatsApp / Telepon</b>
+        <span>+62 858-8170-7154 — klik untuk langsung menghubungi</span>
+      </a>
+      <a class="ccard" href="mailto:fakihsibarani@gmail.com">
+        <div class="ci"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+        <b>Email</b>
+        <span>fakihsibarani@gmail.com — klik untuk membuka surel</span>
+      </a>
+      <a class="ccard" href="https://www.instagram.com/fakih_akhdan" target="_blank" rel="noopener">
+        <div class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <b>Instagram</b>
+        <span>@fakih_akhdan — klik untuk melihat profil dan dokumentasi prestasi</span>
+      </a>
+      <div class="ccard">
+        <div class="ci"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <b>Domisili</b>
+        <span>Jakarta Selatan, Indonesia</span>
+      </div>
+    </div>
+    <div class="closing">
+      <b>Fakih Akhdan Zuhdi Sibarani</b>
+      <p></p>
+      <p style="margin-top:8px">© 2026 Portfolio.</p>
+      <div class="closing-actions">
+        <a class="btn btn-cv" href="assets/cv.pdf" data-cv target="_blank" rel="noopener" title="Buka CV dalam format PDF">Lihat CV Saya (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></a>
+        <button class="btn btn-ghost" data-goto="0">Kembali ke Halaman Awal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Pager -->
+<div class="pager">
+  <div class="pill-pager">
+    <button class="pbtn" id="prevBtn" aria-label="Halaman sebelumnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span class="lbl">Sebelumnya</span>
+    </button>
+    <span class="counter"><b id="curPage">01</b> / <span id="totalPage">12</span></span>
+    <button class="pbtn" id="nextBtn" aria-label="Halaman berikutnya">
+      <span class="lbl">Berikutnya</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<p id="audioHint">Jika suara tidak keluar di iPhone, matikan mode senyam (silent switch) di sisi ponsel.</p>
+<div id="cvToast" role="status" aria-live="polite"><b>File CV (PDF) belum ditemukan</b>Letakkan PDF sebagai <u>assets/cv.pdf</u> (di dalam folder assets) atau <u>cv.pdf</u> (satu folder dengan file HTML), lalu refresh halaman. Pastikan file HTML dibuka langsung secara lokal di browser, bukan dari link online.</div>
+<audio id="bgAudio" loop preload="none"></audio>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- File CV (PDF) lokal ----------
+     Daftar lokasi PDF dicoba berurutan dari atas ke bawah. Letakkan PDF Anda
+     di SALAH SATU lokasi ini (relatif terhadap file HTML):
+       1. assets/cv.pdf  -> di dalam folder assets/
+       2. cv.pdf         -> satu folder dengan file HTML
+     Nama file Anda berbeda? Tambahkan sendiri ke daftar, contoh: 'assets/cv-fakih.pdf'. */
+  var CV_PATHS = ['assets/cv.pdf', 'cv.pdf', 'assets/CV.pdf', 'CV.pdf'];
+  var cvLinks = document.querySelectorAll('[data-cv]');
+  var cvToast = document.getElementById('cvToast');
+  function cvShowError(){
+    if(!cvToast) return;
+    cvToast.classList.add('show');
+    clearTimeout(cvToast._t);
+    cvToast._t = setTimeout(function(){ cvToast.classList.remove('show'); }, 7000);
+  }
+  function cvTryOpen(){
+    var i = 0;
+    function next(){
+      if(i >= CV_PATHS.length){ cvShowError(); return; }
+      var url = CV_PATHS[i++];
+      if(location.protocol === 'file:'){ window.open(url, '_blank'); return; }
+      fetch(url, { method:'HEAD', cache:'no-store' })
+        .then(function(r){ if(r.ok){ window.open(url, '_blank'); } else { next(); } })
+        .catch(next);
+    }
+    next();
+  }
+  cvLinks.forEach(function(a){
+    a.href = CV_PATHS[0];
+    a.addEventListener('click', function(e){ e.preventDefault(); cvTryOpen(); });
+  });
+
+  /* ---------- Preloader ---------- */
+  var loader=document.getElementById('loader'),
+      loadNum=document.getElementById('loadNum'),
+      loadBar=document.getElementById('loadBar'), lt=null;
+  function finishLoader(){ if(lt){ clearInterval(lt); lt=null; } loader.classList.add('done'); }
+  if(reduced){ finishLoader(); }
+  else{
+    var p=0; lt=setInterval(function(){
+      p += Math.random()*13 + 6;
+      if(p>=100){ p=100; clearInterval(lt); setTimeout(finishLoader,260); }
+      loadNum.textContent = Math.round(p);
+      loadBar.style.width = p + '%';
+    },120);
+  }
+  window.addEventListener('load', finishLoader);
+  setTimeout(finishLoader, 4500); /* pengaman: layar muat tidak akan pernah macet */
+
+  /* ---------- Router halaman ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var cur = 0;
+  var prevBtn = document.getElementById('prevBtn'),
+      nextBtn = document.getElementById('nextBtn'),
+      curEl = document.getElementById('curPage'),
+      totEl = document.getElementById('totalPage'),
+      progressBar = document.getElementById('progressBar');
+  function fmt2(n){ return (n<10?'0':'')+n; }
+  function render(){
+    pages.forEach(function(pg,k){ pg.classList.toggle('active', k===cur); });
+    curEl.textContent = fmt2(cur+1);
+    totEl.textContent = fmt2(pages.length);
+    prevBtn.disabled = (cur===0);
+    nextBtn.disabled = (cur===pages.length-1);
+    progressBar.style.width = ((cur+1)/pages.length*100) + '%';
+    if(pages[cur]) pages[cur].scrollTop = 0;
+  }
+  function go(i){
+    cur = Math.max(0, Math.min(pages.length-1, i));
+    render();
+    try{ history.replaceState(null,'','#p/'+(cur+1)); }catch(e){}
+  }
+  prevBtn.addEventListener('click', function(){ go(cur-1); });
+  nextBtn.addEventListener('click', function(){ go(cur+1); });
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(e){ e.preventDefault(); go(parseInt(b.dataset.goto,10)||0); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight') go(cur+1);
+    else if(e.key==='ArrowLeft') go(cur-1);
+  });
+  function fromHash(){
+    var m = (location.hash.match(/p\/(\d+)/) || [])[1];
+    if(m){ var i = parseInt(m,10)-1; if(i>=0 && i<pages.length) cur = i; }
+    render();
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  /* ---------- Latar bintang (canvas kode, bukan gambar web) ---------- */
+  var cv = document.getElementById('stars');
+  if(cv && !reduced){
+    var c = cv.getContext('2d'), W, H, stars=[], mx=0, my=0;
+    function rs(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; }
+    rs(); window.addEventListener('resize', rs);
+    function mk(){ return {x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.4+.4, ph:Math.random()*6.28, sp:Math.random()*.02+.008}; }
+    for(var i=0;i<90;i++) stars.push(mk());
+    window.addEventListener('mousemove', function(e){
+      mx = e.clientX/window.innerWidth - .5;
+      my = e.clientY/window.innerHeight - .5;
+    });
+    (function loop(){
+      requestAnimationFrame(loop);
+      if(document.hidden) return;
+      c.clearRect(0,0,W,H);
+      for(var k=0;k<stars.length;k++){
+        var st=stars[k]; st.ph += st.sp;
+        var a = .22 + .45*(.5 + .5*Math.sin(st.ph));
+        c.beginPath();
+        c.arc(st.x + mx*16*st.r, st.y + my*16*st.r, st.r, 0, 6.283);
+        c.fillStyle = 'rgba(150,185,255,' + a.toFixed(3) + ')';
+        c.fill();
+      }
+    })();
+  }
+
+  /* ---------- Kartu ID berlapis: parallax mouse/sentuhan/gyro, plus goyang saat disentuh ---------- */
+  var scene = document.getElementById('idScene'), card = document.getElementById('idCard');
+  if(scene && card && !reduced){
+    var layers = Array.prototype.slice.call(card.querySelectorAll('[data-depth]'));
+    var tx=0, ty=0, gx=0, gy=0, rx=0, ry=0, lx=0, ly=0;
+    function pointerMove(e){
+      var r = scene.getBoundingClientRect();
+      tx = ((e.clientX - r.left)/r.width - .5) * 16;
+      ty = ((e.clientY - r.top)/r.height - .5) * -13;
+    }
+    if(window.matchMedia('(pointer:fine)').matches){
+      scene.addEventListener('mousemove', pointerMove);
+      scene.addEventListener('mouseleave', function(){ tx=0; ty=0; });
+    }
+    scene.addEventListener('touchstart', function(){ tx=0; ty=0; }, {passive:true});
+    scene.addEventListener('touchmove', function(e){
+      var t = e.touches[0]; if(!t) return;
+      var r = scene.getBoundingClientRect();
+      tx = ((t.clientX - r.left)/r.width - .5) * 18;
+      ty = ((t.clientY - r.top)/r.height - .5) * -15;
+    }, {passive:true});
+    scene.addEventListener('touchend', function(){ tx=0; ty=0; });
+    scene.addEventListener('pointerdown', function(){
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    });
+    window.addEventListener('deviceorientation', function(e){
+      if(e.gamma == null) return;
+      gy = Math.max(-16, Math.min(16, e.gamma));
+      gx = Math.max(-12, Math.min(12, (e.beta || 0) - 45));
+    });
+    if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+      document.addEventListener('pointerdown', function once(){
+        DeviceOrientationEvent.requestPermission().catch(function(){});
+        document.removeEventListener('pointerdown', once);
+      }, {once:true});
+    }
+    (function lerp(){
+      requestAnimationFrame(lerp);
+      var trx = ty + gx*.6, try2 = tx + gy*.6;
+      rx += (trx-rx)*.08; ry += (try2-ry)*.08;
+      lx += (tx - lx)*.09; ly += (ty - ly)*.09;
+      card.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      for(var k=0;k<layers.length;k++){
+        var d = parseFloat(layers[k].getAttribute('data-depth')) || 1;
+        layers[k].style.transform = 'translate3d(' + (lx * d * 0.55).toFixed(2) + 'px,' + (ly * d * 0.55).toFixed(2) + 'px,0)';
+      }
+    })();
+  }
+
+  /* ---------- Kolom foto sertifikat: pratinjau foto yang dipilih dari perangkat ---------- */
+  document.querySelectorAll('.cert-photo').forEach(function(photo){
+    var input = photo.querySelector('input[type=file]');
+    var img = photo.querySelector('img');
+    if(!input || !img) return;
+    input.addEventListener('change', function(){
+      var f = input.files && input.files[0];
+      if(!f) return;
+      var url = URL.createObjectURL(f);
+      img.classList.remove('fail');
+      img.style.display = 'block';
+      img.src = url;
+    });
+  });
+
+  /* ---------- Musik: file lokal assets/musik-latar.mp3; cadangan sintesis dari kode ---------- */
+  var bg = document.getElementById('bgAudio');
+  bg.src = 'lagu/1.mp4';
+  var audioBtn = document.getElementById('audioBtn'),
+      icoOn = document.getElementById('icoSoundOn'),
+      icoOff = document.getElementById('icoSoundOff'),
+      hint = document.getElementById('audioHint');
+  var playing=false, mode='file';
+  var actx=null, master=null, analyser=null, timer=null, nextChord=0, nextPluck=0;
+  var chords=[[110,164.81,220,261.63],[87.31,130.81,174.61,220],[130.81,164.81,196,246.94],[98,123.47,146.83,196]];
+  var melody=[440,523.25,587.33,659.25,783.99,880];
+
+  function ensureCtx(){
+    if(actx) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    actx = new AC();
+    master = actx.createGain(); master.gain.value = 0;
+    var lp = actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400;
+    analyser = actx.createAnalyser(); analyser.fftSize = 64;
+    master.connect(lp); lp.connect(analyser); analyser.connect(actx.destination);
+  }
+  function padChord(freqs,when){
+    freqs.forEach(function(f,i){
+      [0,3].forEach(function(c){
+        var o=actx.createOscillator(); o.type=(i===0)?'sine':'triangle';
+        o.frequency.value=f; o.detune.value=c;
+        var g=actx.createGain();
+        g.gain.setValueAtTime(0.0001,when);
+        g.gain.linearRampToValueAtTime(0.045/(i+1),when+1.4);
+        g.gain.setValueAtTime(0.045/(i+1),when+3.3);
+        g.gain.linearRampToValueAtTime(0.0001,when+4.4);
+        o.connect(g); g.connect(master); o.start(when); o.stop(when+4.6);
+      });
+    });
+  }
+  function pluck(when){
+    var f=melody[Math.floor(Math.random()*melody.length)];
+    var o=actx.createOscillator(); o.type='triangle'; o.frequency.value=f;
+    var g=actx.createGain();
+    g.gain.setValueAtTime(0.0001,when);
+    g.gain.exponentialRampToValueAtTime(0.06,when+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,when+0.55);
+    o.connect(g); g.connect(master); o.start(when); o.stop(when+0.6);
+  }
+  function schedule(){
+    var ahead = actx.currentTime + 0.4;
+    while(nextChord < ahead){ padChord(chords[Math.floor(nextChord/4.2)%chords.length], nextChord); nextChord += 4.2; }
+    while(nextPluck < ahead){ if(Math.random()<0.35) pluck(nextPluck); nextPluck += 0.55; }
+  }
+  function startSynth(){
+    ensureCtx(); if(!actx) return false;
+    actx.resume();
+    nextChord = actx.currentTime + 0.1; nextPluck = nextChord + 0.2;
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.setTargetAtTime(0.22, actx.currentTime, 0.4);
+    timer = setInterval(schedule, 140);
+    return true;
+  }
+  function stopSynth(){
+    if(timer){ clearInterval(timer); timer=null; }
+    if(master && actx){ master.gain.setTargetAtTime(0.0001, actx.currentTime, 0.15); }
+  }
+  function iOSHint(){
+    if(!/iPad|iPhone|iPod/.test(navigator.userAgent)) return;
+    setTimeout(function(){
+      if(!analyser) return;
+      var d=new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(d);
+      var sum=0; for(var k=0;k<d.length;k++) sum+=d[k];
+      if(sum===0) hint.classList.add('show');
+    },900);
+  }
+  function setUI(on){
+    playing = on;
+    audioBtn.classList.toggle('playing', on);
+    audioBtn.setAttribute('aria-pressed', on?'true':'false');
+    icoOn.style.display = on ? 'block' : 'none';
+    icoOff.style.display = on ? 'none' : 'block';
+    audioBtn.title = on ? 'Jeda musik' : 'Putar musik';
+  }
+  function useSynth(){
+    mode='synth'; bg.pause();
+    if(startSynth()){ setUI(true); iOSHint(); }
+  }
+  function startAudio(){
+    if(mode==='file'){
+      bg.play().then(function(){ setUI(true); }).catch(useSynth);
+    } else { useSynth(); }
+  }
+  function stopAudio(){
+    setUI(false);
+    if(mode==='file'){ bg.pause(); } else { stopSynth(); }
+  }
+  bg.addEventListener('error', function(){ if(mode==='file') mode='synth'; });
+  audioBtn.addEventListener('click', function(){ playing ? stopAudio() : startAudio(); });
+})();
+</script>
+</body>
+</html>
