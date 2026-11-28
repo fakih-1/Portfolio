@@ -59,7 +59,7 @@ a{color:inherit;text-decoration:none}
 .progress-wrap{position:fixed;top:0;left:0;right:0;height:2px;z-index:51;background:rgba(130,160,255,.08)}
 .progress-bar{height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#7db4ff);transition:width .4s var(--ease)}
 #audioBtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(12,19,40,.72);
-  backdrop-filter:blur(10px);color:var(--muted);display:grid;place-items:center;transition:all .25s var(--ease)}
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--muted);display:grid;place-items:center;transition:all .25s var(--ease)}
 #audioBtn:hover{color:var(--blue2);border-color:var(--blue2)}
 #audioBtn.playing{color:var(--blue2);border-color:var(--blue2);background:rgba(59,130,246,.12)}
 #audioBtn svg{width:17px;height:17px}
@@ -75,7 +75,7 @@ a{color:inherit;text-decoration:none}
 
 /* ================= Halaman (paged) ================= */
 main{position:relative;z-index:2}
-.page{display:none;height:100dvh;overflow-y:auto;padding:88px 16px 126px;scrollbar-width:thin}
+.page{display:none;height:100vh;height:100dvh;overflow-y:auto;padding:88px 16px 126px;scrollbar-width:thin}
 .page.active{display:block;animation:pageIn .5s var(--ease)}
 @keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .page-inner{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;width:100%}
@@ -153,7 +153,7 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
 
 /* ================= Pager ================= */
 .pager{position:fixed;bottom:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px}
-.pill-pager{display:flex;align-items:center;gap:10px;background:rgba(12,19,40,.78);backdrop-filter:blur(12px);
+.pill-pager{display:flex;align-items:center;gap:10px;background:rgba(12,19,40,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border:1px solid var(--line);border-radius:999px;padding:7px 9px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
 .pbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--muted);
   padding:9px 16px;border-radius:999px;font:600 13px var(--fd);transition:all .25s var(--ease)}
@@ -288,7 +288,7 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
     border:1px solid var(--line);border-radius:26px;
     padding:36px 34px;margin:0 auto 28px;
     box-shadow:0 30px 80px rgba(2,8,30,.55), inset 0 1px 0 rgba(150,180,255,.08);
-    backdrop-filter:blur(10px)
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
   }
   .page-inner.cover-inner{min-height:calc(100dvh - 230px)}
 }
@@ -517,10 +517,20 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
     <div class="phead">
       <span class="eyebrow">05 — Pengalaman Kerja</span>
       <h2 class="ptitle">Work Experience</h2>
-      <p class="psub">Pengalaman mengajar di sekolah dan pelatih ekstrakurikuler pencak silat.</p>
+      <p class="psub">Pengalaman mengajar di sekolah dan pengalaman melatih ekstrakurikuler pencak silat.</p>
     </div>
     <div class="g2">
       <div class="card role-card">
+        <h3>Atlet PPLM DKI Jakarta</h3>
+          <span class="role-org">Pembinaan atlet pencak silat tingkat DKI Jakarta</span>
+          <span class="role-period">Apr 2023 – Jun 2023</span>
+          <ul class="blist">
+            <li>Mengikuti pembinaan dan latihan rutin atlet PPLM DKI Jakarta untuk persiapan pertandingan tingkat daerah dan nasional.</li>
+            <li>Menjaga kebugaran fisik, teknik, dan mental bertanding secara konsisten di sela kegiatan kuliah dan mengajar.</li>
+          </ul>
+      </div>
+      <div class="col-stack">
+        <div class="card role-card">  
         <h3>Guru Bahasa Inggris — PLP</h3>
         <span class="role-org">SMPN 223 Jakarta · Jakarta, Indonesia</span>
         <span class="role-period">Sep 2025 – Des 2025</span>
@@ -545,16 +555,6 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
             <li>Berkoordinasi dengan pihak sekolah terkait jadwal dan kebutuhan ekstrakurikuler.</li>
           </ul>
         </div>
-        <div class="card role-card">
-          <h3>Atlet PPLM DKI Jakarta</h3>
-          <span class="role-org">Pembinaan atlet pencak silat tingkat DKI Jakarta</span>
-          <span class="role-period">Apr 2023 – Jun 2023</span>
-          <ul class="blist">
-            <li>Mengikuti pembinaan dan latihan rutin atlet PPLM DKI Jakarta untuk persiapan pertandingan tingkat daerah dan nasional.</li>
-            <li></li>
-            <li>Menjaga kebugaran fisik, teknik, dan mental bertanding secara konsisten di sela kegiatan kuliah dan mengajar.</li>
-          </ul>
-        </div>
       </div>
     </div>
   </div>
@@ -569,6 +569,19 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
       <p class="psub">Kepemimpinan tertinggi UKM Pesilat Unindra dan pengembangan unit usaha.</p>
     </div>
     <div class="g2">
+      <div class="card role-card">
+        <h3>Divisi Kewirausahaan</h3>
+        <span class="role-org">UKM Pesilat Unindra</span>
+        <span class="role-period">Des 2023 – Feb 2025</span>
+        <ul class="blist">
+          <li>Melaksanakan penjualan jersey, jaket, baju silat, dan aksesoris UKM dengan kurang lebih 100 pesanan.</li>
+          <li>Bernegosiasi dengan vendor terkait kualitas, harga, dan produksi barang.</li>
+          <li>Mengelola pesanan, pembayaran, dan distribusi merchandise kepada anggota.</li>
+          <li>Menjalankan penjualan makanan ringan seperti keripik dan basreng melalui promosi online untuk meningkatkan pemasukan kas UKM.</li>
+          <li>Menjalankan penjualan makanan dan minuman selama bulan Ramadhan serta event tertentu sebagai sumber pemasukan tambahan bagi UKM.</li>
+        </ul>
+        <div class="metric-row"><span class="metric">±100 pesanan</span><span class="metric">Negosiasi vendor</span><span class="metric">Pemasukan kas tambahan</span></div>
+      </div>
       <div class="card role-card">
         <h3>Ketua Organisasi / Ketua Umum</h3>
         <span class="role-org">UKM Pesilat Unindra · Masa bakti 2025–2026</span>
@@ -585,19 +598,6 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
           <li>Mendidik calon anggota melalui bazar kaderisasi dan DIKLAT 30 Januari 2026 di bidang kepemimpinan, manajemen organisasi, dan berpikir kritis.</li>
         </ul>
         <div class="metric-row"><span class="metric">15 pengurus · 5 divisi</span><span class="metric">7 kegiatan</span><span class="metric">Juara Umum 3 LSS</span><span class="metric">4 Emas · 2 Perak · 4 Perunggu</span><span class="metric">27 surat keluar / 21 masuk</span><span class="metric">Kas &gt; Rp14 jt</span></div>
-      </div>
-      <div class="card role-card">
-        <h3>Divisi Kewirausahaan</h3>
-        <span class="role-org">UKM Pesilat Unindra</span>
-        <span class="role-period">Des 2023 – Feb 2025</span>
-        <ul class="blist">
-          <li>Melaksanakan penjualan jersey, jaket, baju silat, dan aksesoris UKM dengan kurang lebih 100 pesanan.</li>
-          <li>Bernegosiasi dengan vendor terkait kualitas, harga, dan produksi barang.</li>
-          <li>Mengelola pesanan, pembayaran, dan distribusi merchandise kepada anggota.</li>
-          <li>Menjalankan penjualan makanan ringan seperti keripik dan basreng melalui promosi online untuk meningkatkan pemasukan kas UKM.</li>
-          <li>Menjalankan penjualan makanan dan minuman selama bulan Ramadhan serta event tertentu sebagai sumber pemasukan tambahan bagi UKM.</li>
-        </ul>
-        <div class="metric-row"><span class="metric">±100 pesanan</span><span class="metric">Negosiasi vendor</span><span class="metric">Pemasukan kas tambahan</span></div>
       </div>
     </div>
   </div>
@@ -767,7 +767,7 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
 
     <div class="card" style="padding:16px 20px;margin-bottom:16px">
       <h3 style="font:700 15.5px var(--fd);color:#fff">Prestasi Pribadi — Kejuaraan Pencak Silat</h3>
-      <p style="color:var(--muted);font-size:12.5px;margin-top:6px">Tingkat daerah Jabodetabek dan nasional · diurutkan dari tahun terlama ke terbaru.</p>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:6px">Tingkat daerah Jabodetabek dan nasional.</p>
     </div>
 
     <div class="tl">
@@ -776,7 +776,7 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
         <div class="tl-rail"><span class="tl-dot"></span></div>
         <div class="tl-body"><div class="card"><div class="role-card">
           <span class="rank-badge">JUARA 1 · PESILAT TERBAIK</span>
-          <h3>Kelas B — Kategori Dewasa</h3>
+          <h3>Kelas B Putra — Kategori Dewasa · Tingkat Daerah Jabodetabek</h3>
           <p style="color:var(--muted);font-size:13px;margin-top:8px">Tournament Pencak Silat KPS Nusantara.</p>
         </div></div></div>
       </div>
@@ -794,7 +794,7 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
         <div class="tl-rail"><span class="tl-dot"></span></div>
         <div class="tl-body"><div class="card"><div class="role-card">
           <span class="rank-badge">JUARA 1 · PESILAT TERBAIK</span>
-          <h3>Kelas B — Kategori Dewasa · Tingkat Nasional</h3>
+          <h3>Kelas B Putra — Kategori Dewasa · Tingkat Nasional</h3>
           <p style="color:var(--muted);font-size:13px;margin-top:8px">Kejuaraan Nasional Pencak Silat Prestasi Jakarta Silat Competition 3.</p>
         </div></div></div>
       </div>
@@ -821,7 +821,7 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
         <div class="tl-rail"><span class="tl-dot"></span></div>
         <div class="tl-body"><div class="card"><div class="role-card">
           <span class="rank-badge">JUARA 3</span>
-          <h3>Kelas A Dewasa Putra · Tingkat Nasional</h3>
+          <h3>Kelas A Putra — Kategori Dewasa · Tingkat Nasional</h3>
           <p style="color:var(--muted);font-size:13px;margin-top:8px">Kejuaraan Invitasi Cabang Olahraga Beladiri Mahasiswa Tahun 2024.</p>
         </div></div></div>
       </div>
@@ -1064,22 +1064,40 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
     a.addEventListener('click', function(e){ e.preventDefault(); cvTryOpen(); });
   });
 
-  /* ---------- Preloader ---------- */
+  /* ---------- Preloader: bar wajib mencapai 100% dulu, baru masuk halaman ---------- */
   var loader=document.getElementById('loader'),
       loadNum=document.getElementById('loadNum'),
-      loadBar=document.getElementById('loadBar'), lt=null;
-  function finishLoader(){ if(lt){ clearInterval(lt); lt=null; } loader.classList.add('done'); }
+      loadBar=document.getElementById('loadBar'),
+      loadLabel=document.querySelector('.loader-label'), lt=null, loaderDone=false;
+  function finishLoader(){
+    if(loaderDone) return;
+    loaderDone=true;
+    if(lt){ clearInterval(lt); lt=null; }
+    loadNum.textContent='100';
+    loadBar.style.width='100%';
+    loader.classList.add('done');
+  }
   if(reduced){ finishLoader(); }
   else{
-    var p=0; lt=setInterval(function(){
-      p += Math.random()*13 + 6;
-      if(p>=100){ p=100; clearInterval(lt); setTimeout(finishLoader,260); }
-      loadNum.textContent = Math.round(p);
-      loadBar.style.width = p + '%';
-    },120);
+    var p=0;
+    lt=setInterval(function(){
+      if(p>=100) return;
+      p += Math.random()*9 + 4;
+      if(p>=100){
+        p=100;
+        clearInterval(lt); lt=null;
+        loadNum.textContent='100';
+        loadBar.style.width='100%';
+        if(loadLabel){ loadLabel.textContent='Selesai'; }
+        setTimeout(finishLoader, 420); /* beri jeda singkat agar 100% sempat terlihat */
+        return;
+      }
+      loadNum.textContent=Math.round(p);
+      loadBar.style.width=p+'%';
+    },130);
   }
-  window.addEventListener('load', finishLoader);
-  setTimeout(finishLoader, 4500); /* pengaman: layar muat tidak akan pernah macet */
+  /* Pengaman terakhir: hanya dipakai bila interval benar-benar macet, bukan pemicu normal */
+  setTimeout(function(){ if(!loaderDone) finishLoader(); }, 9000);
 
   /* ---------- Router halaman ---------- */
   var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
@@ -1124,7 +1142,9 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
   /* ---------- Latar bintang (canvas kode, bukan gambar web) ---------- */
   var cv = document.getElementById('stars');
   if(cv && !reduced){
-    var c = cv.getContext('2d'), W, H, stars=[], mx=0, my=0;
+    var c = cv.getContext('2d');
+    if(!c) return;
+    var W, H, stars=[], mx=0, my=0;
     function rs(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; }
     rs(); window.addEventListener('resize', rs);
     function mk(){ return {x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.4+.4, ph:Math.random()*6.28, sp:Math.random()*.02+.008}; }
@@ -1214,7 +1234,7 @@ h1{font:800 clamp(2.5rem,6vw,4rem)/1.06 var(--fd);letter-spacing:-.02em}
     });
   });
 
-  /* ---------- Musik: file lokal assets/musik-latar.mp3; cadangan sintesis dari kode ---------- */
+  /* ---------- Musik: file lokal lagu/1.mp4; cadangan sintesis dari kode bila file tidak ada ---------- */
   var bg = document.getElementById('bgAudio');
   bg.src = 'lagu/1.mp4';
   var audioBtn = document.getElementById('audioBtn'),
